@@ -1,0 +1,11 @@
+@model int
+@{
+    ViewData["Title"] = Model == 404 ? "Не знайдено" : $"Помилка {Model}";
+}
+<div class="text-center py-5" id="status-page">
+    <h1 class="display-4">@Model</h1>
+    <p class="lead" id="status-message">
+        @(Model == 404 ? "Сторінку або запис не знайдено." : "Під час обробки запиту сталася помилка.")
+    </p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">На головну</a>
+</div>
