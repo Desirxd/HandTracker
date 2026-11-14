@@ -1,0 +1,80 @@
+@model StudioViewModel
+@{
+    ViewData["Title"] = "Студія";
+}
+<h1 class="h3 mb-3">Студія</h1>
+
+<div class="row g-4" id="studio">
+    <div class="col-lg-8">
+        <div class="studio-stage mb-2">
+            <video id="video" playsinline muted></video>
+            <canvas id="stage" width="640" height="480"></canvas>
+        </div>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <button class="btn btn-outline-primary" id="camera-btn" type="button">Увімкнути камеру</button>
+            <span class="small text-muted" id="camera-status">Без камери показується демо-сцена.</span>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card mb-3"><div class="card-body">
+            <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted small">Рук у кадрі</span><strong id="hands-count">0</strong>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted small">Рамка</span>
+                <span class="badge text-bg-secondary status-pill" id="frame-status">немає</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted small">Щипок</span><span id="pinch-status">—</span>
+            </div>
+            <div class="d-flex justify-content-between">
+                <span class="text-muted small">Активний фільтр</span><strong id="active-filter">не обрано</strong>
+            </div>
+            <div class="small text-muted mt-1"><code id="active-css"></code></div>
+        </div></div>
+
+        <div class="card mb-3"><div class="card-body">
+            <div class="fw-semibold mb-2">Фільтри <span class="small text-muted fw-normal">(або щипком)</span></div>
+            <div class="d-flex flex-wrap gap-2" id="filter-chips">
+                @foreach (var f in Model.Filters)
+                {
+                    var finger = Model.Bindings.FirstOrDefault(b => b.FilterPresetId == f.Id)?.Finger;
+                    <button type="button" class="btn btn-sm btn-light border filter-chip d-flex align-items-center gap-1"
+                            id="chip-@f.Id" data-id="@f.Id" data-name="@f.Name" data-css="@f.ToCss()"
+                            title="@(finger?.GetDisplayName() ?? "без жесту")">
+                        <partial name="_FilterPreview" model="f.ToCss()" />@f.Name
+                    </button>
+                }
+            </div>
+        </div></div>
+
+        <div class="card mb-3"><div class="card-body">
+            <label for="snapshot-title" class="form-label fw-semibold">Знімок</label>
+            <div class="input-group">
+                <input id="snapshot-title" class="form-control" placeholder="Назва знімка" maxlength="80" />
+                <button class="btn btn-success" id="snapshot-btn" type="button">Зберегти</button>
+            </div>
+            <div class="small mt-2" id="snapshot-status" role="status"></div>
+        </div></div>
+
+        <div class="card"><div class="card-body">
+            <div class="fw-semibold mb-1">Демо-режим</div>
+            <div class="small text-muted mb-2">Синтетичні руки (ті самі 21 точка) — для перевірки без камери.</div>
+            <div class="d-flex flex-wrap gap-1" id="demo-buttons">
+                <button type="button" class="btn btn-sm btn-outline-secondary demo-btn" id="demo-frame" data-demo="frame">Рамка «L» двома руками</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary demo-btn" id="demo-one-l" data-demo="one-l">Одна рука «L»</button>
+                @foreach (var finger in Enum.GetValues<PinchFinger>())
+                {
+                    <button type="button" class="btn btn-sm btn-outline-secondary demo-btn" id="demo-pinch-@finger.ToString().ToLowerInvariant()"
+                            data-demo="pinch" data-finger="@((int)finger)">Щипок: @finger.GetDisplayName().Replace("Великий + ", "")</button>
+                }
+                <button type="button" class="btn btn-sm btn-outline-danger demo-btn" id="demo-clear" data-demo="clear">Прибрати руки</button>
+            </div>
+        </div></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/studio.js" asp-append-version="true"></script>
+}
