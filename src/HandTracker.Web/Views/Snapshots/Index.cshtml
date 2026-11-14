@@ -1,0 +1,40 @@
+@model List<Snapshot>
+@{
+    ViewData["Title"] = "Знімки";
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h1 class="h3 mb-0">Знімки</h1>
+    <div class="d-flex gap-2">
+        <form method="get" id="filter-form">
+            <select name="filterId" class="form-select form-select-sm" asp-items="ViewBag.Filters" id="filter-select"
+                    onchange="this.form.submit()">
+                <option value="">Усі фільтри</option>
+            </select>
+        </form>
+        <a class="btn btn-outline-primary btn-sm text-nowrap" id="upload-snapshot" asp-action="Create">+ Завантажити</a>
+    </div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted" id="no-snapshots">Знімків не знайдено. Зробіть знімок у <a asp-controller="Studio" asp-action="Index">студії</a>.</p>
+}
+else
+{
+    <div class="row g-3" id="snapshots-grid">
+        @foreach (var s in Model)
+        {
+            <div class="col-6 col-md-4 col-lg-3 snapshot-card" data-id="@s.Id" data-title="@s.Title">
+                <div class="card h-100">
+                    <a asp-action="Details" asp-route-id="@s.Id">
+                        <img src="@Url.Action("Image", new { id = s.Id })" class="card-img-top" alt="@s.Title" loading="lazy" />
+                    </a>
+                    <div class="card-body p-2">
+                        <div class="fw-semibold text-truncate">@s.Title</div>
+                        <div class="small text-muted">@s.CreatedAt.ToString("dd.MM.yyyy HH:mm") · <span class="snapshot-filter">@(s.Filter?.Name ?? "без фільтра")</span></div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

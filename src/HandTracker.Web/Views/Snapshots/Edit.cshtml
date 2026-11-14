@@ -1,0 +1,36 @@
+@model Snapshot
+@{
+    ViewData["Title"] = "Редагування знімка";
+}
+<h1 class="h3">Редагування знімка</h1>
+<div class="row g-4">
+    <div class="col-md-5">
+        <img src="@Url.Action("Image", new { id = Model.Id })" class="img-fluid rounded" alt="@Model.Title" />
+    </div>
+    <div class="col-md-7">
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post" id="snapshot-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger" id="validation-summary"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="FilterPresetId" class="form-label"></label>
+                <select asp-for="FilterPresetId" asp-items="ViewBag.Filters" class="form-select">
+                    <option value="">— без фільтра —</option>
+                </select>
+                <span asp-validation-for="FilterPresetId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Notes" class="form-label"></label>
+                <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submit-btn">Зберегти</button>
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-link">Скасувати</a>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

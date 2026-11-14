@@ -1,0 +1,35 @@
+@model SnapshotUploadViewModel
+@{
+    ViewData["Title"] = "Завантажити знімок";
+}
+<h1 class="h3">Завантажити знімок</h1>
+<div class="row"><div class="col-md-7">
+    <form asp-action="Create" method="post" enctype="multipart/form-data" id="snapshot-form">
+        <div asp-validation-summary="ModelOnly" class="text-danger" id="validation-summary"></div>
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Image" class="form-label"></label>
+            <input asp-for="Image" type="file" class="form-control" accept="image/png,image/jpeg" />
+            <span asp-validation-for="Image" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="FilterPresetId" class="form-label"></label>
+            <select asp-for="FilterPresetId" asp-items="ViewBag.Filters" class="form-select">
+                <option value="">— без фільтра —</option>
+            </select>
+            <span asp-validation-for="FilterPresetId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Notes" class="form-label"></label>
+            <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+            <span asp-validation-for="Notes" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary" id="submit-btn">Зберегти</button>
+        <a asp-action="Index" class="btn btn-link">Скасувати</a>
+    </form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

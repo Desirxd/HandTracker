@@ -1,0 +1,68 @@
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Головна";
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h1 class="h3 mb-1">Фільтри жестами двох рук</h1>
+        <p class="text-muted mb-0">Складіть рамку з пальців — і фільтр ляже на все, що всередині неї.</p>
+    </div>
+    <a class="btn btn-primary btn-lg" id="open-studio" asp-controller="Studio" asp-action="Index">Відкрити студію</a>
+</div>
+
+<div class="row g-3 mb-4" id="dashboard-stats">
+    <div class="col-4"><div class="card card-stat"><div class="card-body">
+        <div class="value" id="stat-filters">@Model.FiltersCount</div><div class="label">фільтрів</div></div></div></div>
+    <div class="col-4"><div class="card card-stat"><div class="card-body">
+        <div class="value" id="stat-bindings">@Model.BindingsCount</div><div class="label">жестів прив'язано</div></div></div></div>
+    <div class="col-4"><div class="card card-stat"><div class="card-body">
+        <div class="value" id="stat-snapshots">@Model.SnapshotsCount</div><div class="label">знімків</div></div></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <h2 class="h5">Як це працює</h2>
+        <ol class="bg-white p-3 rounded small mb-0" id="how-to">
+            <li>Нейромережа MediaPipe знаходить до двох рук і 21 точку на кожній.</li>
+            <li><strong>Щипок</strong> (великий палець + інший) обирає фільтр — див. <a asp-controller="Bindings" asp-action="Index">жести</a>.</li>
+            <li>Обидві руки в позі <strong>«L»</strong> (великий і вказівний випрямлені) утворюють рамку.</li>
+            <li>Усередині рамки відео обробляється обраним фільтром. Можна зробити знімок.</li>
+        </ol>
+    </div>
+    <div class="col-lg-7">
+        <h2 class="h5">Популярні фільтри</h2>
+        <table class="table table-sm bg-white" id="filter-usage-table">
+            <thead><tr><th>Фільтр</th><th>CSS</th><th class="text-end">Знімків</th></tr></thead>
+            <tbody>
+            @foreach (var f in Model.FilterUsage)
+            {
+                <tr>
+                    <td><a asp-controller="Filters" asp-action="Details" asp-route-id="@f.FilterId">@f.Name</a></td>
+                    <td><code>@f.Css</code></td>
+                    <td class="text-end">@f.SnapshotsCount</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<h2 class="h5 mt-4">Останні знімки</h2>
+@if (Model.RecentSnapshots.Count == 0)
+{
+    <p class="text-muted" id="no-snapshots">Знімків ще немає. Зробіть перший у студії!</p>
+}
+else
+{
+    <div class="row g-3" id="recent-snapshots">
+        @foreach (var s in Model.RecentSnapshots)
+        {
+            <div class="col-6 col-md-4 col-lg-2">
+                <a asp-controller="Snapshots" asp-action="Details" asp-route-id="@s.Id" class="text-decoration-none">
+                    <img src="@Url.Action("Image", "Snapshots", new { id = s.Id })" class="img-fluid rounded snapshot-thumb" alt="@s.Title" />
+                    <div class="small text-truncate text-dark mt-1">@s.Title</div>
+                </a>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,10 @@
+@model GestureBinding
+@{
+    ViewData["Title"] = "Видалення прив'язки";
+}
+<h1 class="h3">Видалити прив'язку?</h1>
+<p>@Model.Finger.GetDisplayName() → @Model.Filter?.Name</p>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger" id="confirm-delete">Видалити</button>
+    <a asp-action="Index" class="btn btn-link">Скасувати</a>
+</form>

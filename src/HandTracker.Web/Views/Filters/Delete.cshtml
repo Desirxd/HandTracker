@@ -1,0 +1,14 @@
+@model FilterPreset
+@{
+    ViewData["Title"] = "Видалення фільтра";
+}
+<h1 class="h3">Видалити фільтр «@Model.Name»?</h1>
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" id="delete-error"></div>
+}
+<p>Знімки з цим фільтром залишаться, але без посилання на фільтр.</p>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger" id="confirm-delete">Видалити</button>
+    <a asp-action="Index" class="btn btn-link">Скасувати</a>
+</form>

@@ -1,0 +1,28 @@
+@model List<FilterPreset>
+@{
+    ViewData["Title"] = "Фільтри";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Фільтри</h1>
+    <a class="btn btn-primary" id="create-filter" asp-action="Create">+ Новий фільтр</a>
+</div>
+
+<table class="table table-hover bg-white align-middle" id="filters-table">
+    <thead><tr><th style="width:70px">Вигляд</th><th>Назва</th><th>Тип</th><th>Інтенсивність</th><th>Жест</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var f in Model)
+    {
+        <tr data-name="@f.Name">
+            <td><partial name="_FilterPreview" model="f.ToCss()" /></td>
+            <td><a asp-action="Details" asp-route-id="@f.Id">@f.Name</a></td>
+            <td>@f.Type.GetDisplayName()</td>
+            <td>@f.Intensity%</td>
+            <td class="small">@string.Join(", ", f.Bindings.Select(b => b.Finger.GetDisplayName()))</td>
+            <td class="text-end text-nowrap">
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@f.Id">Змінити</a>
+                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@f.Id">Видалити</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

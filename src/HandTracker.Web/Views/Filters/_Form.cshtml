@@ -1,0 +1,24 @@
+@model FilterPreset
+<div asp-validation-summary="ModelOnly" class="text-danger" id="validation-summary"></div>
+<input type="hidden" asp-for="Id" />
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Type" class="form-label"></label>
+        <select asp-for="Type" asp-items="Html.GetEnumSelectList<FilterType>()" class="form-select"></select>
+    </div>
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Intensity" class="form-label"></label>
+        <input asp-for="Intensity" class="form-control" />
+        <span asp-validation-for="Intensity" class="text-danger"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>

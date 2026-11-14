@@ -1,0 +1,22 @@
+@model GestureBinding
+<div asp-validation-summary="ModelOnly" class="text-danger" id="validation-summary"></div>
+<input type="hidden" asp-for="Id" />
+<div class="mb-3">
+    <label asp-for="Finger" class="form-label"></label>
+    <select asp-for="Finger" asp-items="Html.GetEnumSelectList<PinchFinger>()" class="form-select">
+        <option value="0">— оберіть жест —</option>
+    </select>
+    <span asp-validation-for="Finger" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="FilterPresetId" class="form-label"></label>
+    <select asp-for="FilterPresetId" asp-items="ViewBag.Filters" class="form-select">
+        <option value="0">— оберіть фільтр —</option>
+    </select>
+    <span asp-validation-for="FilterPresetId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Note" class="form-label"></label>
+    <input asp-for="Note" class="form-control" />
+    <span asp-validation-for="Note" class="text-danger"></span>
+</div>

@@ -1,0 +1,31 @@
+@model Snapshot
+@{
+    ViewData["Title"] = Model.Title;
+}
+<h1 class="h3" id="snapshot-title">@Model.Title</h1>
+<div class="row g-4">
+    <div class="col-md-7">
+        <img src="@Url.Action("Image", new { id = Model.Id })" class="img-fluid rounded border" alt="@Model.Title" id="snapshot-image" />
+    </div>
+    <div class="col-md-5">
+        <dl class="row bg-white p-3 rounded" id="snapshot-details">
+            <dt class="col-sm-4">Створено</dt>
+            <dd class="col-sm-8">@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm:ss")</dd>
+            <dt class="col-sm-4">Фільтр</dt>
+            <dd class="col-sm-8" id="snapshot-filter">
+                @if (Model.Filter is not null)
+                {
+                    <a asp-controller="Filters" asp-action="Details" asp-route-id="@Model.FilterPresetId">@Model.Filter.Name</a>
+                }
+                else { <span>без фільтра</span> }
+            </dd>
+            <dt class="col-sm-4">Формат</dt>
+            <dd class="col-sm-8">@Model.ContentType</dd>
+            <dt class="col-sm-4">Нотатки</dt>
+            <dd class="col-sm-8" id="snapshot-notes">@(Model.Notes ?? "—")</dd>
+        </dl>
+        <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@Model.Id">Змінити</a>
+        <a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@Model.Id">Видалити</a>
+        <a class="btn btn-link" asp-action="Index">До галереї</a>
+    </div>
+</div>

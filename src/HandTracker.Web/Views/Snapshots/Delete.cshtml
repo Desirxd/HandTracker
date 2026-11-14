@@ -1,0 +1,10 @@
+@model Snapshot
+@{
+    ViewData["Title"] = "Видалення знімка";
+}
+<h1 class="h3">Видалити знімок «@Model.Title»?</h1>
+<img src="@Url.Action("Image", new { id = Model.Id })" class="img-fluid rounded mb-3" style="max-width:320px" alt="@Model.Title" />
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger" id="confirm-delete">Видалити</button>
+    <a asp-action="Index" class="btn btn-link">Скасувати</a>
+</form>

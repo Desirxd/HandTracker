@@ -1,0 +1,13 @@
+@model FilterPreset
+@{
+    ViewData["Title"] = "Новий фільтр";
+}
+<h1 class="h3">Новий фільтр</h1>
+<div class="row"><div class="col-md-7">
+    <form asp-action="Create" method="post" id="filter-form">
+        <partial name="_Form" model="Model" />
+        <button type="submit" class="btn btn-primary" id="submit-btn">Створити</button>
+        <a asp-action="Index" class="btn btn-link">Скасувати</a>
+    </form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

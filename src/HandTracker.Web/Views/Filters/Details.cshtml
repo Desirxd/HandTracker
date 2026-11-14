@@ -1,0 +1,27 @@
+@model FilterPreset
+@{
+    ViewData["Title"] = Model.Name;
+}
+<h1 class="h3" id="filter-name">@Model.Name</h1>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="filter-sample rounded" style="filter:@Model.ToCss()" id="filter-sample"></div>
+        <div class="small text-muted mt-1">Зразок із застосованим фільтром</div>
+    </div>
+    <div class="col-md-8">
+        <dl class="row bg-white p-3 rounded">
+            <dt class="col-sm-4">Тип</dt>
+            <dd class="col-sm-8">@Model.Type.GetDisplayName()</dd>
+            <dt class="col-sm-4">Інтенсивність</dt>
+            <dd class="col-sm-8">@Model.Intensity%</dd>
+            <dt class="col-sm-4">CSS</dt>
+            <dd class="col-sm-8"><code id="filter-css">@Model.ToCss()</code></dd>
+            <dt class="col-sm-4">Опис</dt>
+            <dd class="col-sm-8">@(Model.Description ?? "—")</dd>
+            <dt class="col-sm-4">Вмикається жестом</dt>
+            <dd class="col-sm-8">@(Model.Bindings.Count == 0 ? "—" : string.Join(", ", Model.Bindings.Select(b => b.Finger.GetDisplayName())))</dd>
+        </dl>
+        <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@Model.Id">Змінити</a>
+        <a class="btn btn-link" asp-action="Index">До списку</a>
+    </div>
+</div>

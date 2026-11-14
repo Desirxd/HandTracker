@@ -1,0 +1,13 @@
+@model GestureBinding
+@{
+    ViewData["Title"] = "Нова прив'язка";
+}
+<h1 class="h3">Прив'язати жест до фільтра</h1>
+<div class="row"><div class="col-md-6">
+    <form asp-action="Create" method="post" id="binding-form">
+        <partial name="_Form" model="Model" />
+        <button type="submit" class="btn btn-primary" id="submit-btn">Створити</button>
+        <a asp-action="Index" class="btn btn-link">Скасувати</a>
+    </form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

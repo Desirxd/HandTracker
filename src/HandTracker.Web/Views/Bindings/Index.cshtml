@@ -1,0 +1,41 @@
+@model List<GestureBinding>
+@{
+    ViewData["Title"] = "Жести";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Жести → фільтри</h1>
+    <a class="btn btn-primary" id="create-binding" asp-action="Create">+ Прив'язати жест</a>
+</div>
+<p class="text-muted small">З'єднайте кінчик великого пальця з іншим пальцем («щипок») — у студії увімкнеться прив'язаний фільтр.
+    Рамка задається обома руками в позі «L».</p>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted" id="no-bindings">Жодного жесту не прив'язано.</p>
+}
+else
+{
+    <table class="table table-hover bg-white align-middle" id="bindings-table">
+        <thead><tr><th>Жест</th><th>Фільтр</th><th>Нотатка</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var b in Model)
+        {
+            <tr data-finger="@b.Finger">
+                <td>@b.Finger.GetDisplayName()</td>
+                <td>
+                    @if (b.Filter is not null)
+                    {
+                        <partial name="_FilterPreview" model="b.Filter.ToCss()" />
+                        <a asp-controller="Filters" asp-action="Details" asp-route-id="@b.FilterPresetId" class="ms-1">@b.Filter.Name</a>
+                    }
+                </td>
+                <td class="text-muted">@b.Note</td>
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@b.Id">Змінити</a>
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@b.Id">Видалити</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
