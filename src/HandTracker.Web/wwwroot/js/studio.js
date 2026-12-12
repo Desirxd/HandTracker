@@ -110,7 +110,7 @@
         els.handsCount.textContent = result.hands.length;
         state.frameActive = result.frameActive;
         els.frameStatus.textContent = result.frameActive ? 'активна' : 'немає';
-        els.frameStatus.className = 'badge status-pill ' + (result.frameActive ? 'text-bg-success' : 'text-bg-secondary');
+        els.frameStatus.className = 'badge status-pill ' + (result.frameActive ? 'bg-success' : 'bg-secondary');
 
         if (result.pinch) {
             els.pinchStatus.textContent = FINGER_NAMES[result.pinch] + (result.pinchFilter ? '' : ' (не прив\'язано)');
