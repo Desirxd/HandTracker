@@ -198,14 +198,16 @@ public class StudioUiTests : UiTestBase
         // Assert
         Assert.Equal("2", Find(By.Id("hands-count")).Text);
         Assert.Equal("активна", Find(By.Id("frame-status")).Text);
+        // Бейдж статусу видно: у нього непрозорий фон (білий текст на прозорому фоні не прочитати)
+        Assert.NotEqual("rgba(0, 0, 0, 0)", Find(By.Id("frame-status")).GetCssValue("background-color"));
     }
 
     [Theory]
-    [InlineData("demo-pinch-index", "Чорно-білий", "grayscale(1)")]
-    [InlineData("demo-pinch-middle", "Розмиття", "blur(8px)")]
-    [InlineData("demo-pinch-ring", "Негатив", "invert(1)")]
-    [InlineData("demo-pinch-pinky", "Ретро", "sepia(0.9)")]
-    public void Pinch_SelectsBoundFilter_AndHighlightsChip(string demoId, string filterName, string css)
+    [InlineData("demo-pinch-index", "великий + вказівний", "Чорно-білий", "grayscale(1)")]
+    [InlineData("demo-pinch-middle", "великий + середній", "Розмиття", "blur(8px)")]
+    [InlineData("demo-pinch-ring", "великий + безіменний", "Негатив", "invert(1)")]
+    [InlineData("demo-pinch-pinky", "великий + мізинець", "Ретро", "sepia(0.9)")]
+    public void Pinch_SelectsBoundFilter_AndHighlightsChip(string demoId, string pinchName, string filterName, string css)
     {
         // Arrange
         Open("/Studio");
@@ -213,7 +215,8 @@ public class StudioUiTests : UiTestBase
         // Act
         Demo(demoId);
 
-        // Assert: назва, CSS і підсвічений чип саме цього фільтра
+        // Assert: розпізнаний жест, назва, CSS і підсвічений чип саме цього фільтра
+        Assert.Equal(pinchName, Find(By.Id("pinch-status")).Text);
         Wait.Until(_ => Find(By.Id("active-filter")).Text == filterName);
         Assert.Equal(css, Find(By.Id("active-css")).Text);
         var active = Driver.FindElements(By.CssSelector(".filter-chip.active"));

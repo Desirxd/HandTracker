@@ -27,6 +27,8 @@ public abstract class UiTestBase : IDisposable
 
         Driver = new ChromeDriver(options); // Selenium Manager сам підбирає chromedriver
         Wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(10));
+        // Після серверної валідації сторінка перезавантажується: елемент, знайдений до цього, стає «застарілим».
+        Wait.IgnoreExceptionTypes(typeof(StaleElementReferenceException));
     }
 
     protected static string Unique(string prefix) => $"{prefix} {Guid.NewGuid().ToString("N")[..6]}";
