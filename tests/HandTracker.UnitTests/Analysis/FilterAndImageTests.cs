@@ -1,6 +1,7 @@
 using HandTracker.UnitTests.Helpers;
 using HandTracker.Web.Models;
 using HandTracker.Web.Services;
+using System.ComponentModel.DataAnnotations;
 
 namespace HandTracker.UnitTests.Analysis;
 
@@ -36,6 +37,25 @@ public class FilterCssTests
     public void BuildCss_IntensityOutOfRange_Throws(int intensity)
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => FilterPreset.BuildCss(FilterType.Grayscale, intensity));
+    }
+
+    [Theory]
+    [InlineData(1, false)]  // на 1 менше мінімуму
+    [InlineData(2, true)]   // рівно мінімум
+    [InlineData(50, true)]  // рівно максимум
+    [InlineData(51, false)] // на 1 більше максимуму
+    public void FilterName_LengthBoundaries_ValidatedByModel(int length, bool expectedValid)
+    {
+        // Arrange
+        var filter = new FilterPreset { Name = new string('ф', length), Type = FilterType.Sepia, Intensity = 50 };
+        var errors = new List<ValidationResult>();
+
+        // Act
+        var valid = Validator.TryValidateObject(filter, new ValidationContext(filter), errors, validateAllProperties: true);
+
+        // Assert
+        Assert.Equal(expectedValid, valid);
+        if (!expectedValid) Assert.Contains(errors, e => e.MemberNames.Contains(nameof(FilterPreset.Name)));
     }
 
     [Fact]

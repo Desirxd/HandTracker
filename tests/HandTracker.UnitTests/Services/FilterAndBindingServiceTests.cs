@@ -57,6 +57,22 @@ public class FilterServiceTests : IDisposable
         Assert.Equal(nameof(FilterPreset.Intensity), result.Field);
     }
 
+    [Theory]
+    [InlineData(1)]   // нижня межа
+    [InlineData(100)] // верхня межа
+    public async Task CreateAsync_IntensityExactlyOnBoundary_Succeeds(int intensity)
+    {
+        // Arrange
+        var filter = new FilterPreset { Name = "Межа", Type = FilterType.Sepia, Intensity = intensity };
+
+        // Act
+        var result = await _sut.CreateAsync(filter);
+
+        // Assert
+        Assert.True(result.Success);
+        Assert.Equal(intensity, (await _db.Context.Filters.SingleAsync()).Intensity);
+    }
+
     [Fact]
     public async Task CreateAsync_UnknownType_Fails()
     {
