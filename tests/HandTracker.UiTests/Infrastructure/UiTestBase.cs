@@ -40,6 +40,9 @@ public abstract class UiTestBase : IDisposable
         var input = Find(By.Id(id));
         input.Clear();
         input.SendKeys(value);
+        // Знімаємо фокус одразу: інакше валідація на blur спрацює під час кліку по кнопці,
+        // повідомлення про помилку зсуне кнопку вниз і клік загубиться.
+        input.SendKeys(Keys.Tab);
     }
 
     protected void Click(string id) => Find(By.Id(id)).Click();
@@ -63,6 +66,50 @@ public abstract class UiTestBase : IDisposable
     {
         Click("submit-btn");
         FlashMessage();
+    }
+
+    protected IJavaScriptExecutor Js => (IJavaScriptExecutor)Driver;
+
+    /// <summary>Натискає кнопку демо-режиму студії й чекає, поки запит до API завершиться.</summary>
+    protected void Demo(string id)
+    {
+        var button = Find(By.Id(id));
+        // behavior:'instant' — Bootstrap вмикає плавну прокрутку, і клік інакше потрапляє в рухому сторінку
+        Js.ExecuteScript("arguments[0].scrollIntoView({block:'center', behavior:'instant'});", button);
+        button.Click();
+        Wait.Until(_ => button.Enabled);
+    }
+
+    /// <summary>Колір пікселя в центрі canvas студії [r, g, b].</summary>
+    protected long[] CenterPixel() => ((IReadOnlyCollection<object>)Js.ExecuteScript(
+            "const d = document.getElementById('stage').getContext('2d').getImageData(320, 240, 1, 1).data;" +
+            "return [d[0], d[1], d[2]];"))
+        .Select(Convert.ToInt64).ToArray();
+
+    /// <summary>Чи сірий піксель у центрі canvas (r ≈ g ≈ b).</summary>
+    protected bool CenterIsGray()
+    {
+        var p = CenterPixel();
+        return Math.Abs(p[0] - p[1]) < 6 && Math.Abs(p[1] - p[2]) < 6;
+    }
+
+    /// <summary>Відкриває рядок таблиці за data-атрибутом і натискає в ньому посилання.</summary>
+    protected void ClickInRow(string tableId, string dataAttr, string value, string linkText)
+    {
+        var row = Find(By.CssSelector($"#{tableId} tr[{dataAttr}='{value}']"));
+        var link = row.FindElement(By.LinkText(linkText));
+        Js.ExecuteScript("arguments[0].scrollIntoView({block:'center', behavior:'instant'});", link);
+        link.Click();
+    }
+
+    /// <summary>Створює фільтр через форму й чекає повідомлення про успіх.</summary>
+    protected void CreateFilter(string name, string type, string intensity)
+    {
+        Open("/Filters/Create");
+        Fill("Name", name);
+        SelectByText("Type", type);
+        Fill("Intensity", intensity);
+        SubmitAndWaitForSuccess();
     }
 
     /// <summary>Зберігає скриншот у bin/.../screenshots (для звіту).</summary>
